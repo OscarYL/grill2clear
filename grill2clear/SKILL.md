@@ -17,7 +17,8 @@ disable-model-invocation: true
 
 - 按用户输入语言决定全程输出语言：中文输入 → 全程中文；英文输入 → 全程英文（语义解码、反问、选项、推荐、需求规格、确认闸门全部本地化）。混合语言按主要语言或用户最后一句判断，用户可随时用「用英文 / in English / 用中文 / in Chinese」切换。
 - 显式参数优先：`--lang zh` / `--lang en`（例如 `/grill2clear --lang en ...`）。
-- 英文模式下的固定措辞：推荐项标 `(Recommended)`；推荐行用 `➡️ **Recommendation**: ... | Why: ...`；假确认包括 "whatever / up to you / sounds good / sure, I guess"；确认闸门用 `1. Confirm and start  2. Modify item(s)  3. Do not execute yet`，只有 "Confirm / Go ahead / Start" 等明确肯定才放行。
+- 英文模式下的固定措辞：选项用半角 `(A)` `(B)` `(C)` 逐行；推荐项标 `(Recommended)`；推荐行用 `➡️ **Recommendation**: ... | Why: ...`；假确认包括 "whatever / up to you / sounds good / sure, I guess"；确认闸门用 `1. Confirm and start  2. Modify item(s)  3. Do not execute yet`，只有 "Confirm / Go ahead / Start" 等明确肯定才放行。
+- 排版硬要求（中英通用）：问题标题独占一行、冒号后换行；有背景说明时单独成段；每个选项独占一行（中文 `（A）`，英文 `(A)`），**禁止把多个选项挤在同一行**；推荐另起一行并附理由；题与题之间空一行再用 `---` 分隔。
 - Match the user's language throughout the entire session. Localize the question format, recommendation wording, fake-confirmation list, spec headings, and confirmation gate. Never mix languages unless the user switches or asks for bilingual output.
 
 ## 定位与硬门禁
@@ -50,16 +51,24 @@ disable-model-invocation: true
 
 1. 每轮只问当前 frontier，且**每题必须附推荐答案与推荐理由**；措辞应让「同意 / 是」就能直接接受推荐。
 2. 有 `AskUserQuestion` 时优先用它：每次 1–4 题、每题 2–4 个具体选项，推荐项排第一并标注 `(Recommended)`，`header` ≤ 12 字符、`label` 1–5 词，自动附带「其他」可自由输入。题目数超出 4 个则拆成下一轮。
-3. 无该工具时退化为纯 Markdown 编号格式，每轮结束即停下等用户答复：
+3. 无该工具时退化为纯 Markdown 编号格式，标题、选项、推荐各占独立行，每轮结束即停下等用户答复：
 
 ```markdown
-❓ **Q1 · <问题标题>**：<背景、选项与取舍>
+❓ Q1 · <问题标题>：
+<可选：背景、取舍说明>
+
+（A）<选项 A>
+（B）<选项 B>
+（C）<选项 C>
 
 ➡️ **推荐**：<可直接回答「同意」的默认答案>｜理由：<一句话>
 
 ---
 
-❓ **Q2 · <问题标题>**：<背景、选项与取舍>
+❓ Q2 · <问题标题>：
+
+（A）<选项 A>
+（B）<选项 B>
 
 ➡️ **推荐**：<可直接回答「同意」的默认答案>｜理由：<一句话>
 ```
@@ -84,7 +93,8 @@ disable-model-invocation: true
 ## 提问要点（详见 references/question-bank.md）
 
 - 只问必须由人拍板的**决策**；能查到的**事实**自己查。
-- 优先 2–4 个具体选项，降低回答成本；尚未能写出一句话意图时改用自由访谈。
+- 优先 2–4 个具体选项，逐行列出（`（A）` / `(A)`），降低回答成本；尚未能写出一句话意图时改用自由访谈。
+- 排版按 Step 2 模板：标题独占一行、冒号后换行，选项逐行，推荐另起一行附理由，不用「A … / B … / C …」挤成一行。
 - 每轮开头简短复述已确认内容，避免用户重复解释。
 - 不问「还有什么要补充的吗」这类空泛收尾。
 
@@ -95,6 +105,7 @@ disable-model-invocation: true
 - 把能从代码/文档查到的事实转嫁给用户。
 - 替用户脑补关键目标/范围/验收标准后直接执行。
 - 把澄清变成填表：只问字段不讨论取舍与风险。
+- 把多个选项挤在同一行，或把问题、选项、推荐混在一段里，导致难以扫读。
 
 ## 配套资源 / Bundled Resources
 
@@ -118,16 +129,24 @@ disable-model-invocation: true
 **Five steps.**
 1. **Semantic decode** — Quote the original verbatim; produce a normalized restatement (fix grammar/typos/references without inventing goals, scope, or constraints); output a one-sentence intent, confidence (0–100%), and gap list; flag vague terms (e.g. "fast", "nice", "simple", "like X", "handle it") for disambiguation using `references/question-bank.md`.
 2. **Fact check & decision tree** — Read-only exploration of files, docs, config, commits, and workspace memory; verify objective facts yourself and cite sources; never ask the user for facts you can look up. Map decisions as a tree ordered by impact × irreversibility (compliance, money, data, architecture first; naming and styling last). Compute the **frontier**: decisions whose prerequisites are settled. Choose light mode (1–2 rounds) for low-risk one-off changes, heavy mode (gate by gate) for others' data, money, compliance, or long-running systems.
-3. **Frontier rounds with recommendations** — Ask only the current frontier, ≤4 questions per round, every question with 2–4 concrete options plus a recommended answer and one-line rationale; word it so "yes" accepts the recommendation. Prefer `AskUserQuestion` (1–4 questions, 2–4 options, `(Recommended)` first, header ≤12 chars, label 1–5 words); otherwise use plain Markdown:
+3. **Frontier rounds with recommendations** — Ask only the current frontier, ≤4 questions per round, every question with 2–4 concrete options plus a recommended answer and one-line rationale; word it so "yes" accepts the recommendation. Prefer `AskUserQuestion` (1–4 questions, 2–4 options, `(Recommended)` first, header ≤12 chars, label 1–5 words); otherwise use plain Markdown. Put the question title on its own line with a trailing colon, list one option per line `(A)` `(B)` `(C)`, and put the recommendation on its own line. Never cram options into one line:
 
 ```markdown
-❓ **Q1 · <title>**: <context, options, trade-offs>
+❓ Q1 · <title>:
+<optional context and trade-offs>
+
+(A) <option A>
+(B) <option B>
+(C) <option C>
 
 ➡️ **Recommendation**: <default answer that "yes" accepts> | Why: <one line>
 
 ---
 
-❓ **Q2 · <title>**: <context, options, trade-offs>
+❓ Q2 · <title>:
+
+(A) <option A>
+(B) <option B>
 
 ➡️ **Recommendation**: <default answer that "yes" accepts> | Why: <one line>
 ```
@@ -137,6 +156,6 @@ When the user is unsure how to proceed, present 2–3 viable approaches with tra
 4. **Convergence** — Proceed only when the frontier is empty, all key dimensions are explicit (goal/motivation, audience/scenario, scope & exclusions, deliverable, ≥2 verifiable acceptance criteria, constraints & assumptions, key decisions), no silent assumptions remain, facts are cited, decisions are recorded, and confidence is ~≥95% or the user says "that's all".
 5. **Spec & confirmation gate** — Emit the full spec from `assets/requirement-spec-template.md` in chat (write to disk only if asked), then offer: `1. Confirm and start  2. Modify item(s)  3. Do not execute yet`. Only after explicit confirmation does the Agent begin work, using the confirmed spec as the sole basis.
 
-**Anti-patterns.** Starting before confirmation; treating "whatever" as approval; asking without a recommendation; more than 4 questions in a round; asking for checkable facts; inventing goals/scope/acceptance criteria; turning clarification into a form-filling exercise; asking "anything else to add?".
+**Anti-patterns.** Starting before confirmation; treating "whatever" as approval; asking without a recommendation; more than 4 questions in a round; cramming multiple options onto one line or mixing question, options, and recommendation into one paragraph; asking for checkable facts; inventing goals/scope/acceptance criteria; turning clarification into a form-filling exercise; asking "anything else to add?".
 
 **Localization.** Keep the entire session in the user's language (Chinese or English or `--lang` override), including spec headings, option labels, recommendation lines, and confirmation gate wording.

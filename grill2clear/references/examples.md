@@ -1,6 +1,7 @@
 # 典型对话示例 / Worked Examples
 
 > 中英双语；按用户语言取用对应部分。Bilingual: use the matching language section.
+> 问题排版遵循 `SKILL.md` Step 2：标题独占一行、选项逐行、推荐另起一行。Follow the Step 2 layout.
 
 ---
 
@@ -25,13 +26,33 @@
 
 **Step 2 第一轮（frontier：数据源、交付形态、更新方式；3 题，均带推荐）**
 
-> ❓ **Q1 · 数据源**：我查到工作区有 `IE_Sites_Ireland_TPNT.kml` 和 `Smartnet_Finland_整理结果.xlsx`。「之前那个站点的数据」指哪一份？
-> ➡️ **推荐**：以 `IE_Sites_Ireland_TPNT.kml` 为数据源，参照 `Smartnet_Finland_整理结果.xlsx` 的表头输出｜理由：与当前工作区已有任务一致。
+> ❓ Q1 · 数据源：
+> 我查到工作区有 `IE_Sites_Ireland_TPNT.kml` 和 `Smartnet_Finland_整理结果.xlsx`。「之前那个站点的数据」指哪一份？
 >
-> ❓ **Q2 · 「弄好看点」的标准**：A 严格沿用芬兰表头与样式；B 沿用表头并加筛选、冻结首行、列宽自适应；C 重新设计配色与版式。
+> （A）以 `IE_Sites_Ireland_TPNT.kml` 为数据源，参照 `Smartnet_Finland_整理结果.xlsx` 的表头输出
+> （B）以 `Smartnet_Finland_整理结果.xlsx` 为数据源
+> （C）其他文件（请注明）
+>
+> ➡️ **推荐**：A｜理由：与当前工作区已有任务一致。
+>
+> ---
+>
+> ❓ Q2 · 「弄好看点」的标准：
+>
+> （A）严格沿用芬兰表头与样式
+> （B）沿用表头并加筛选、冻结首行、列宽自适应
+> （C）重新设计配色与版式
+>
 > ➡️ **推荐**：B｜理由：保持一致性同时提升可读性，不引入额外沟通成本。
 >
-> ❓ **Q3 · 「自己更新」怎么实现**：A 一次性生成静态 Excel，数据变了再手动重跑；B 提供脚本，读取 KML 一键刷新；C 接定时自动任务。
+> ---
+>
+> ❓ Q3 · 「自己更新」怎么实现：
+>
+> （A）一次性生成静态 Excel，数据变了再手动重跑
+> （B）提供脚本，读取 KML 一键刷新
+> （C）接定时自动任务
+>
 > ➡️ **推荐**：B｜理由：满足「能自己更新」且不引入定时任务与运行环境维护成本，符合「别太麻烦」。
 
 用户答「Q1/Q2/Q3 都按推荐」→ frontier 清空 → 输出需求规格并请求确认 → 收到「确认，开始执行」后才写文件。
@@ -49,10 +70,13 @@
 
 **Step 2 第一轮（先给 2–3 个方案与取舍，再让用户拍板）**
 
-> ❓ **Q1 · 分享形态**：在不做社区的前提下，有三条路线：
-> A 名片/结果卡片分享（用户生成一张带个人标识的卡片，好友点开落地到工具页）
-> B 拼团/邀请助力（需后端状态与风控）
-> C 内容海报分享（生成图片，扫码进入小程序）
+> ❓ Q1 · 分享形态：
+> 在不做社区的前提下，有三条路线：
+>
+> （A）名片/结果卡片分享（用户生成一张带个人标识的卡片，好友点开落地到工具页）
+> （B）拼团/邀请助力（需后端状态与风控）
+> （C）内容海报分享（生成图片，扫码进入小程序）
+>
 > ➡️ **推荐**：A｜理由：纯工具即可闭环、无 UGC 合规风险、开发量最小，与「不想弄社区」一致；C 可作为第二阶段补充。
 
 用户选 A 后，frontier 推进到「分享卡片包含哪些字段」「落地页是否需登录」「是否需要统计分享次数」等下游问题，分轮收敛，最后输出规格过闸门。
@@ -85,13 +109,33 @@
 
 **Step 2 · Round 1 (frontier: source, polish level, update mechanism; 3 questions, each with a recommendation)**
 
-> ❓ **Q1 · Data source**: I found `IE_Sites_Ireland_TPNT.kml` and `Smartnet_Finland_整理结果.xlsx`. Which one is "the station stuff from before"?
-> ➡️ **Recommendation**: Use the KML as the source and follow the Excel headers | Why: matches the existing task in this workspace.
+> ❓ Q1 · Data source:
+> I found `IE_Sites_Ireland_TPNT.kml` and `Smartnet_Finland_整理结果.xlsx`. Which one is "the station stuff from before"?
 >
-> ❓ **Q2 · "Look nice"**: A keep exact headers and styling / B keep headers, add filters, freeze top row, auto-fit columns / C redesign colors and layout
+> (A) Use the KML as the source and follow the Excel headers
+> (B) Use the Excel file as the only source
+> (C) Another file (please specify)
+>
+> ➡️ **Recommendation**: A | Why: matches the existing task in this workspace.
+>
+> ---
+>
+> ❓ Q2 · "Look nice":
+>
+> (A) Keep exact headers and styling
+> (B) Keep headers, add filters, freeze top row, auto-fit columns
+> (C) Redesign colors and layout
+>
 > ➡️ **Recommendation**: B | Why: stays consistent while improving readability at no extra cost.
 >
-> ❓ **Q3 · "Update itself"**: A one-off static Excel, re-run manually / B provide a script that refreshes from the KML in one command / C schedule a periodic job
+> ---
+>
+> ❓ Q3 · "Update itself":
+>
+> (A) One-off static Excel, re-run manually
+> (B) Provide a script that refreshes from the KML in one command
+> (C) Schedule a periodic job
+>
 > ➡️ **Recommendation**: B | Why: satisfies auto-update without scheduler maintenance, matching "not complicated".
 
 User replies "all recommended" → frontier empty → emit spec and ask for confirmation → only write files after "Confirm, go ahead".
@@ -109,10 +153,13 @@ User replies "all recommended" → frontier empty → emit spec and ask for conf
 
 **Step 2 · Round 1 (offer 2–3 approaches with trade-offs before asking)**
 
-> ❓ **Q1 · Sharing format**: Without a community, three routes:
-> A Shareable profile/result card (user generates a card with their identifier; friend lands on the tool page)
-> B Group-buy / invite boost (needs backend state and abuse controls)
-> C Poster image share (generate an image with a QR code)
+> ❓ Q1 · Sharing format:
+> Without a community, three routes:
+>
+> (A) Shareable profile/result card (user generates a card with their identifier; friend lands on the tool page)
+> (B) Group-buy / invite boost (needs backend state and abuse controls)
+> (C) Poster image share (generate an image with a QR code)
+>
 > ➡️ **Recommendation**: A | Why: closes the loop with a pure tool, no UGC compliance risk, smallest build; C can follow in phase 2.
 
 After the user picks A, the frontier advances to card fields, whether the landing page requires login, and whether share counts are tracked; converge in rounds, then emit the spec behind the confirmation gate.

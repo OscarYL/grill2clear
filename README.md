@@ -72,7 +72,7 @@ flowchart TD
 
 1. **语义解码（治「用词模糊、语句不通」）**：原话照录，修正语序/错别字/指代，但**绝不替用户编造目标、范围或验收标准**；输出一句话意图、置信度与当前缺口，歧义词进入待确认清单。
 2. **事实自查与决策树（治「不确定怎么做」）**：先只读查证项目事实并标注出处；把需求拆成决策树，按「影响面 × 不可逆程度」排序，算出当前可问的 frontier；判定轻/重模式。
-3. **分轮反问 + 推荐（治「无法决定的点」）**：只问当前 frontier，每题附 2–4 个具体选项与推荐理由；用户不确定怎么做时，先给 2–3 个方案及取舍。优先使用 `AskUserQuestion`，无该工具时退化为 Markdown 编号格式。
+3. **分轮反问 + 推荐（治「无法决定的点」）**：只问当前 frontier，每题附 2–4 个具体选项与推荐理由；用户不确定怎么做时，先给 2–3 个方案及取舍。优先使用 `AskUserQuestion`，无该工具时退化为「标题独占一行、选项逐行 `(A)` / `（A）`、推荐另起一行」的 Markdown 格式。
 4. **收敛判定**：frontier 为空，目标、对象与场景、范围与排除、交付物、≥2 条可验收标准、约束与决策全部明确，没有静默假设。
 5. **输出需求规格 + 确认闸门**：给出完整规格，请用户三选一（确认开工 / 修改条目 / 暂不执行）；**只有明确肯定才放行执行**。
 
@@ -142,13 +142,33 @@ cp -r grill2clear <你的项目>/.workbuddy/skills/grill2clear
 
 **Step 2 第一轮（3 个 frontier 问题，均带推荐）**
 
-> ❓ **Q1 · 数据源**：工作区有 A. `IE_Sites_Ireland_TPNT.kml`、B. `Smartnet_Finland_整理结果.xlsx`、「之前那个」指哪一份？
-> ➡️ **推荐**：A 为数据源，参照 B 的表头输出｜理由：与工作区已有任务一致。
+> ❓ Q1 · 数据源：
+> 工作区有 `IE_Sites_Ireland_TPNT.kml` 与 `Smartnet_Finland_整理结果.xlsx`，「之前那个」指哪一份？
 >
-> ❓ **Q2 · 「弄好看点」的标准**：A 严格沿用原表头样式 / B 沿用表头并加筛选、冻结首行、列宽自适应 / C 重新设计配色版式
+> （A）以 `IE_Sites_Ireland_TPNT.kml` 为数据源，参照 B 的表头输出
+> （B）以 `Smartnet_Finland_整理结果.xlsx` 为数据源
+> （C）其他文件（请注明）
+>
+> ➡️ **推荐**：A｜理由：与工作区已有任务一致。
+>
+> ---
+>
+> ❓ Q2 · 「弄好看点」的标准：
+>
+> （A）严格沿用原表头样式
+> （B）沿用表头并加筛选、冻结首行、列宽自适应
+> （C）重新设计配色版式
+>
 > ➡️ **推荐**：B｜理由：保持一致且提升可读性，不增加沟通成本。
 >
-> ❓ **Q3 · 「自己更新」怎么实现**：A 一次性静态 Excel / B 提供一键刷新脚本 / C 接入定时任务
+> ---
+>
+> ❓ Q3 · 「自己更新」怎么实现：
+>
+> （A）一次性静态 Excel
+> （B）提供一键刷新脚本
+> （C）接入定时任务
+>
 > ➡️ **推荐**：B｜理由：满足自动更新且不引入定时任务维护成本，符合「别太麻烦」。
 
 用户答「都按推荐」→ frontier 清空 → 输出需求规格 → 收到「确认，开始执行」后才写文件。更多示例（含「自己不确定怎么做」「假确认与前后矛盾处理」以及完整英文示例）见 `grill2clear/references/examples.md`。
@@ -210,6 +230,12 @@ grill2clear/
 
 [MIT](LICENSE) 开源 — 欢迎自由使用、修改与分享，也欢迎提 Issue 和 PR 一起打磨「少烧 token、少返工」的澄清流程。
 
+## 作者与联系方式
+
+- 作者：OscarYL（GitHub：[github.com/OscarYL](https://github.com/OscarYL)）
+- QQ：721875680
+- 邮箱：lyayjm123@163.com
+
 ---
 
 <a id="english"></a>
@@ -266,7 +292,7 @@ flowchart TD
 
 1. **Semantic decode** — Quote the original verbatim; normalize grammar/typos/references **without inventing goals, scope, or acceptance criteria**; output a one-sentence intent, confidence (0–100%), and gap list; flag vague terms for disambiguation.
 2. **Fact check & decision tree** — Read-only verify project facts with citations; split the request into a decision tree ordered by impact × irreversibility; compute the current frontier; pick light or heavy mode.
-3. **Frontier rounds with recommendations** — Ask only the current frontier, 2–4 concrete options per question with a recommendation and rationale; when the user is unsure, present 2–3 viable approaches and recommend one. Prefer `AskUserQuestion`; fall back to numbered Markdown.
+3. **Frontier rounds with recommendations** — Ask only the current frontier, 2–4 concrete options per question with a recommendation and rationale; when the user is unsure, present 2–3 viable approaches and recommend one. Prefer `AskUserQuestion`; fall back to Markdown with the title on its own line, one option per line `(A)` / `（A）`, and the recommendation on a separate line.
 4. **Convergence** — Frontier empty; goal, audience/scenario, scope & exclusions, deliverable, ≥2 verifiable acceptance criteria, constraints, and decisions all explicit; no silent assumptions.
 5. **Spec & confirmation gate** — Emit the complete spec and offer: confirm and start / modify item(s) / do not execute yet. **Only explicit confirmation releases execution.**
 
@@ -334,13 +360,33 @@ You can also type `/grill2clear` first and add the request afterward. Output lan
 
 **Step 2 · Round 1 (3 frontier questions, all with recommendations)**
 
-> ❓ **Q1 · Data source**: A `IE_Sites_Ireland_TPNT.kml` / B `Smartnet_Finland_整理结果.xlsx` — which is "the station stuff from before"?
-> ➡️ **Recommendation**: A as source, follow B's headers | Why: matches the existing task in this workspace.
+> ❓ Q1 · Data source:
+> Which one is "the station stuff from before"?
 >
-> ❓ **Q2 · "Look nice"**: A exact existing styling / B keep headers, add filters, freeze top row, auto-fit columns / C redesign colors
+> (A) Use `IE_Sites_Ireland_TPNT.kml` as source, follow B's headers
+> (B) Use `Smartnet_Finland_整理结果.xlsx` as the only source
+> (C) Another file (please specify)
+>
+> ➡️ **Recommendation**: A | Why: matches the existing task in this workspace.
+>
+> ---
+>
+> ❓ Q2 · "Look nice":
+>
+> (A) Keep exact existing styling
+> (B) Keep headers, add filters, freeze top row, auto-fit columns
+> (C) Redesign colors and layout
+>
 > ➡️ **Recommendation**: B | Why: consistent and more readable at no extra cost.
 >
-> ❓ **Q3 · "Update itself"**: A static Excel / B one-command refresh script / C scheduled job
+> ---
+>
+> ❓ Q3 · "Update itself":
+>
+> (A) Static Excel
+> (B) One-command refresh script
+> (C) Scheduled job
+>
 > ➡️ **Recommendation**: B | Why: auto-update without scheduler maintenance, matching "not complicated".
 
 "All recommended" → frontier empty → emit spec → write files only after "Confirm, go ahead". More examples (undecided requests, fake confirmation, contradictions, and full Chinese examples) live in `grill2clear/references/examples.md`.
@@ -401,3 +447,9 @@ grill2clear/
 Methodology inspired by [mattpocock/skills — `grilling`](https://github.com/mattpocock/skills), [addyosmani/agent-skills — `interview-me`](https://github.com/addyosmani/agent-skills), and [obra/superpowers — `brainstorming`](https://github.com/obra/superpowers). Thanks to the community.
 
 Released under [MIT](LICENSE). Issues and PRs welcome — especially ideas for burning fewer tokens and avoiding rework.
+
+## Author & Contact
+
+- Author: OscarYL (GitHub: [github.com/OscarYL](https://github.com/OscarYL))
+- QQ: 721875680
+- Email: lyayjm123@163.com
